@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="logo-dot"></div>
+      <h1>FocusFlow</h1>
+      <button class="icon-btn" id="muteBtn" title="Mute/Unmute sound">🔔</button>
+      <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+    </div>
+
+    <div class="settings-panel" id="settingsPanel">
+      <div class="settings-row">
+        <label>Focus (min)</label>
+        <input type="number" id="focusInput" min="1" max="120" value="25">
+      </div>
+      <div class="settings-row">
+        <label>Short Break (min)</label>
+        <input type="number" id="shortInput" min="1" max="60" value="5">
+      </div>
+      <div class="settings-row">
+        <label>Long Break (min)</label>
+        <input type="number" id="longInput" min="1" max="90" value="15">
+      </div>
+      <div class="settings-row">
+        <label>Auto-start next session</label>
+        <input type="checkbox" id="autoStartInput">
+      </div>
+      <button class="btn-primary" id="saveSettingsBtn">Save</button>
+    </div>
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="focus" data-mins="25">Focus</button>
+      <button class="mode-tab" data-mode="short" data-mins="5">Short Break</button>
+      <button class="mode-tab" data-mode="long" data-mins="15">Long Break</button>
+    </div>
+
+    <div class="timer-ring-wrap">
+      <svg class="timer-ring" viewBox="0 0 200 200">
+        <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
+        <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="90"></circle>
+      </svg>
+      <div class="timer-text" id="timerText">25:00</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-secondary" id="resetBtn">Reset</button>
+      <button class="btn-primary" id="startBtn">Start</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-num" id="sessionsToday">0</div>
+        <div class="stat-label">Sessions Today</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="totalSessions">0</div>
+        <div class="stat-label">Total Sessions</div>
+      </div>
+    </div>
+
+    <div class="quote-box" id="quoteBox"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
